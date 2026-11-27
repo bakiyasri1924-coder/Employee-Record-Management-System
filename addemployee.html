@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Employee</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+}
+.container{
+    width:400px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+h2{
+    text-align:center;
+    color:#2196F3;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    box-sizing:border-box;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#2196F3;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}
+button:hover{
+    background:#1976D2;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h2>Add Employee</h2>
+
+<input type="text" id="id" placeholder="Employee ID">
+<input type="text" id="name" placeholder="Employee Name">
+<input type="text" id="department" placeholder="Department">
+<input type="text" id="designation" placeholder="Designation">
+<input type="number" id="salary" placeholder="Salary">
+
+<button onclick="saveEmployee()">Save Employee</button>
+
+</div>
+
+<script>
+function saveEmployee(){
+
+let employee={
+id:document.getElementById("id").value,
+name:document.getElementById("name").value,
+department:document.getElementById("department").value,
+designation:document.getElementById("designation").value,
+salary:document.getElementById("salary").value
+};
+
+let employees=JSON.parse(localStorage.getItem("employees")) || [];
+
+employees.push(employee);
+
+localStorage.setItem("employees",JSON.stringify(employees));
+
+alert("Employee Saved Successfully!");
+
+document.getElementById("id").value="";
+document.getElementById("name").value="";
+document.getElementById("department").value="";
+document.getElementById("designation").value="";
+document.getElementById("salary").value="";
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+}
+
+.container{
+    width:400px;
+    margin:50px auto;
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    color:#2196F3;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.add{
+    background:#28a745;
+    color:white;
+}
+
+.list{
+    background:#007bff;
+    color:white;
+}
+
+.logout{
+    background:#dc3545;
+    color:white;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2> Employee Record Management System</h2>
+
+<h3> Welcome Admin</h3>
+
+<button class="add" onclick="window.location.href='addemployee.html'">
+ Add Employee
+</button>
+
+<button class="list" onclick="window.location.href='employeelist.html'">
+ Employee List
+</button>
+
+<button class="logout" onclick="logout()">
+ Logout
+</button>
+
+</div>
+
+<script>
+
+function logout(){
+    window.location.href="login.html";
+}
+
+</script>
+
+</body>
+</html>
